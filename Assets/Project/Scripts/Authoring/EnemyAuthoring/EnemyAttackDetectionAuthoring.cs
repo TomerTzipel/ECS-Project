@@ -1,19 +1,17 @@
 using Unity.Entities;
 using UnityEngine;
 
-class EnemyAttackAuthoring : MonoBehaviour
+class EnemyAttackDetectionAuthoring : MonoBehaviour
 {
-    public int Damage;
     public int Range;
     public float Cooldown;
-    class Baker : Baker<EnemyAttackAuthoring>
+    class Baker : Baker<EnemyAttackDetectionAuthoring>
     {
-        public override void Bake(EnemyAttackAuthoring authoring)
+        public override void Bake(EnemyAttackDetectionAuthoring authoring)
         {
             Entity entity = GetEntity(TransformUsageFlags.Dynamic);
-            AddComponent(entity, new EnemyAttack
+            AddComponent(entity, new EnemyAttackDetection
             {
-                damage = authoring.Damage,
                 range = authoring.Range,
                 cooldown = authoring.Cooldown,
             });
@@ -21,11 +19,10 @@ class EnemyAttackAuthoring : MonoBehaviour
     }
 }
 
-
-public struct EnemyAttack : IComponentData
+public struct EnemyAttackDetection : IComponentData
 {
-    public int damage;  
     public int range;
     public float cooldown;
     public float timer;
+    public bool onAttack;
 }

@@ -4,7 +4,7 @@ using Unity.Mathematics;
 using Unity.Physics;
 using Unity.Transforms;
 
-
+[UpdateBefore(typeof(EnemyAttackDetectionSystem))]
 partial struct EnemyMovementSystem : ISystem
 {
     public const float REACHED_TARGET_POSITION_DISTANCE_SQ = 2f;
@@ -20,12 +20,13 @@ partial struct EnemyMovementSystem : ISystem
     {
         new EnemyMovementJob { DeltaTime = SystemAPI.Time.DeltaTime }.ScheduleParallel();
     }
+
     [BurstCompile]
     public partial struct EnemyMovementJob : IJobEntity
     {
         public float DeltaTime;
 
-        public void Execute(ref LocalTransform localTransform, in EnemyMovement enemyMovement, ref PhysicsVelocity physicsVelocity)
+        public void Execute(ref LocalTransform localTransform, ref EnemyMovement enemyMovement, ref PhysicsVelocity physicsVelocity)
         {
             float3 targetPosition = enemyMovement.targetPosition;
 
@@ -35,8 +36,12 @@ partial struct EnemyMovementSystem : ISystem
                 //Reached target position. Stop moving
                 physicsVelocity.Linear = float3.zero;
                 physicsVelocity.Angular = float3.zero;
+                enemyMovement.isMoving = false;
                 return;
             }
+
+            enemyMovement.isMoving = true;
+
             moveDirection = math.normalize(moveDirection);
 
             localTransform.Rotation = math.slerp(localTransform.Rotation, quaternion.LookRotation(moveDirection, math.up()), DeltaTime * enemyMovement.turnSpeed);

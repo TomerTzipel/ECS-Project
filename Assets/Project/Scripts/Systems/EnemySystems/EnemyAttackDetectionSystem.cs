@@ -1,16 +1,17 @@
+
 using UnityEngine;
 using Unity.Burst;
 using Unity.Entities;
 using Unity.Mathematics;
 using Unity.Transforms;
 
-partial struct EnemyAttackSystem : ISystem
+partial struct EnemyAttackDetectionSystem : ISystem
 {
     [BurstCompile]
     public void OnCreate(ref SystemState state)
     {
         state.RequireForUpdate<PlayerTag>();
-        state.RequireForUpdate<EnemyAttack>();
+        state.RequireForUpdate<EnemyAttackDetection>();
     }
 
     [BurstCompile]
@@ -20,7 +21,7 @@ partial struct EnemyAttackSystem : ISystem
         LocalTransform playerLocalTransform = SystemAPI.GetComponent<LocalTransform>(playerEntity);
 
         foreach (var (enemyAttack, enemyMovement, localTransform) in SystemAPI.Query<
-            RefRW<EnemyAttack>,
+            RefRW<EnemyAttackDetection>,
             RefRW<EnemyMovement>,
             RefRO<LocalTransform>
         >())
@@ -37,12 +38,11 @@ partial struct EnemyAttackSystem : ISystem
                 if (enemyAttack.ValueRO.timer > 0)
                 {
                     //Attack on cooldown, can't attack
+                    
                     continue;
                 }
-
-                //TODO: Attack event
                 enemyAttack.ValueRW.timer = enemyAttack.ValueRO.cooldown;
-                Debug.Log("Attack");
+                enemyAttack.ValueRW.onAttack = true;
             }
             else
             {

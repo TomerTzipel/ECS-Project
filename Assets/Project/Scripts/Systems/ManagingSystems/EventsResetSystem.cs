@@ -1,0 +1,46 @@
+using Unity.Burst;
+using Unity.Entities;
+using UnityEngine;
+
+
+[UpdateInGroup(typeof(LateSimulationSystemGroup),OrderLast = true)]
+partial struct EventsResetSystem : ISystem
+{
+    [BurstCompile]
+    public void OnUpdate(ref SystemState state)
+    {
+
+        /*foreach (var enemyAttackDetection in SystemAPI.Query<RefRW<EnemyAttackDetection>>())
+        {
+            enemyAttackDetection.ValueRW.onAttack = false;
+        }
+
+        foreach (var shooter in SystemAPI.Query<RefRW<Shooter>>())
+        {
+            shooter.ValueRW.onShoot = false;
+        }*/
+        new EnemyAttackEventResetJob().ScheduleParallel();
+        new ShooterEventResetJob().ScheduleParallel();
+    }
+    #region Event Reset Jobs
+    [BurstCompile]
+    public partial struct EnemyAttackEventResetJob : IJobEntity
+    {
+        public void Execute(ref EnemyAttackDetection enemyAttack)
+        {
+            enemyAttack.onAttack = false;
+        }
+    }
+    [BurstCompile]
+    public partial struct ShooterEventResetJob : IJobEntity
+    {
+        public void Execute(ref Shooter shooter)
+        {
+            shooter.onShoot = false;
+        }
+    }
+    #endregion
+
+
+
+}
