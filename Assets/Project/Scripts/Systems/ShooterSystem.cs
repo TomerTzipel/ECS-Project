@@ -28,7 +28,6 @@ partial struct ShooterSystem : ISystem
             projectileEntity = state.EntityManager.Instantiate(shooter.ValueRO.projectileEntity);
 
             float3 projectileSpawnWorldPosition = localTransform.ValueRO.TransformPoint(shooter.ValueRO.spawnPosition);
-            Debug.Log($"{localTransform.ValueRO.Position}");
             SystemAPI.SetComponent(projectileEntity, LocalTransform.FromPosition(projectileSpawnWorldPosition));
 
             RefRW<Projectile> projectile = SystemAPI.GetComponentRW<Projectile>(projectileEntity);

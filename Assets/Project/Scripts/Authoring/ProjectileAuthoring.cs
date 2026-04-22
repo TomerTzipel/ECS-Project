@@ -33,6 +33,7 @@ public struct Projectile : IComponentData
     public float timer;
     public float3 direction;
     public Faction faction;
+    public bool onHit;
 }
 
 
