@@ -4,13 +4,12 @@ using Unity.Entities;
 
 [UpdateAfter(typeof(ProjectileTriggerDetectionSystem))]
 [UpdateBefore(typeof(DeathDetectionSystem))]
-partial struct EnemyProjectileHitSystem : ISystem
+partial struct ProjectileHitSystem : ISystem
 {
     [BurstCompile]
     public void OnCreate(ref SystemState state)
     {
-        state.RequireForUpdate<PlayerTag>();
-        state.RequireForUpdate<EnemyProjectileTag>();
+        state.RequireForUpdate<Projectile>();
     }
 
     [BurstCompile]
@@ -18,18 +17,15 @@ partial struct EnemyProjectileHitSystem : ISystem
     {
         EntityCommandBuffer ecb = SystemAPI.GetSingleton<EndSimulationEntityCommandBufferSystem.Singleton>().CreateCommandBuffer(state.WorldUnmanaged);
 
-        Entity playerEntity = SystemAPI.GetSingletonEntity<PlayerTag>();
-        RefRW<Health> playerHealth = SystemAPI.GetComponentRW<Health>(playerEntity);
-
         foreach (var (projectile,entity) in SystemAPI.Query<
             RefRO<Projectile>
-            >().WithPresent<EnemyProjectileTag>().
-                WithEntityAccess())
+            >().WithEntityAccess())
         {
             if(!projectile.ValueRO.onHit) { continue; }
 
-            playerHealth.ValueRW.healthAmount -= projectile.ValueRO.damage;
-            playerHealth.ValueRW.onHealthChanged = true;
+            RefRW<Health> entityHitHealth = SystemAPI.GetComponentRW<Health>(projectile.ValueRO.entityHit);
+            entityHitHealth.ValueRW.healthAmount -= projectile.ValueRO.damage;
+            entityHitHealth.ValueRW.onHealthChanged = true;
 
             ecb.DestroyEntity(entity);
         }

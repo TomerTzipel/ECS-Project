@@ -1,4 +1,5 @@
 using Unity.Burst;
+using Unity.Collections;
 using Unity.Entities;
 
 
@@ -13,17 +14,21 @@ partial struct DeathDetectionSystem : ISystem
     [BurstCompile]
     public void OnUpdate(ref SystemState state)
     {
-        EntityCommandBuffer entityCommandBuffer =
+        EntityCommandBuffer ecb = new EntityCommandBuffer(Allocator.Temp);
+
+        /*EntityCommandBuffer entityCommandBuffer =
            SystemAPI.GetSingleton<EndSimulationEntityCommandBufferSystem.Singleton>()
-           .CreateCommandBuffer(state.WorldUnmanaged);
+           .CreateCommandBuffer(state.WorldUnmanaged);*/
 
         foreach (var (health, entity) in SystemAPI.Query<RefRO<Health>>().WithEntityAccess())
         {
             if (health.ValueRO.healthAmount <= 0)
             {
-                entityCommandBuffer.DestroyEntity(entity);
+                ecb.DestroyEntity(entity);
             }
         }
+
+        ecb.Playback(state.EntityManager);
     }
 
     [BurstCompile]
