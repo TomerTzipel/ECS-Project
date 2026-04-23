@@ -25,8 +25,6 @@ partial struct EnemyMeleeAttackSystem : ISystem
         >())
         {
             if(!enemyAttackDetection.ValueRO.onAttack) { continue; }
-
-            Debug.Log("Melee");
             //TODO: lower player health by damage amount from enemyMeleeAttack
         }
     }

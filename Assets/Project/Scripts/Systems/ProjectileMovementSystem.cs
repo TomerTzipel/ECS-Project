@@ -3,10 +3,9 @@ using Unity.Entities;
 using Unity.Mathematics;
 using Unity.Physics;
 using Unity.Transforms;
-using UnityEngine.EventSystems;
 
 
-partial struct ProjectileSystem : ISystem
+partial struct ProjectileMovementSystem : ISystem
 {
     [BurstCompile]
     public void OnCreate(ref SystemState state)
@@ -25,8 +24,6 @@ partial struct ProjectileSystem : ISystem
             RefRW<PhysicsVelocity>,
             RefRW<Projectile>>().WithEntityAccess())
         {
-            //TODO: Check if any collisions happened
-
             projectile.ValueRW.timer += SystemAPI.Time.DeltaTime;
 
             if(projectile.ValueRO.timer >= projectile.ValueRO.duration)

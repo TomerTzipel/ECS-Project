@@ -13,15 +13,13 @@ partial struct EventsResetSystem : ISystem
         /*foreach (var enemyAttackDetection in SystemAPI.Query<RefRW<EnemyAttackDetection>>())
         {
             enemyAttackDetection.ValueRW.onAttack = false;
-        }
-
-        foreach (var shooter in SystemAPI.Query<RefRW<Shooter>>())
-        {
-            shooter.ValueRW.onShoot = false;
         }*/
+
         new EnemyAttackEventResetJob().ScheduleParallel();
         new ShooterEventResetJob().ScheduleParallel();
+        new ProjectileEventResetJob().ScheduleParallel();
     }
+
     #region Event Reset Jobs
     [BurstCompile]
     public partial struct EnemyAttackEventResetJob : IJobEntity
@@ -37,6 +35,20 @@ partial struct EventsResetSystem : ISystem
         public void Execute(ref Shooter shooter)
         {
             shooter.onShoot = false;
+        }
+    }
+
+    [BurstCompile]
+    public partial struct ProjectileEventResetJob : IJobEntity
+    {
+        public void Execute(ref Projectile projectile)
+        {
+            if(projectile.onHit)
+            {
+                Debug.Log("Reset Hit");
+            }
+            
+            projectile.onHit = false;
         }
     }
     #endregion

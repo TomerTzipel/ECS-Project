@@ -1,0 +1,68 @@
+
+using Unity.Burst;
+using Unity.Entities;
+using Unity.Physics;
+using UnityEngine;
+
+
+
+[UpdateAfter(typeof(FixedStepSimulationSystemGroup))]
+[UpdateBefore(typeof(ProjectileMovementSystem))]
+partial struct ProjectileTriggerDetectionSystem : ISystem
+{
+    [BurstCompile]
+    public void OnCreate(ref SystemState state)
+    {
+        state.RequireForUpdate<Projectile>();
+    }
+
+    [BurstCompile]
+    public void OnUpdate(ref SystemState state)
+    {
+
+        TriggerEvents triggerEvents = SystemAPI.GetSingleton<SimulationSingleton>().AsSimulation().TriggerEvents;
+        foreach (var triggerEvent in triggerEvents)
+        {
+            Projectile projectile;
+            if (SystemAPI.TryGetComponent(triggerEvent.EntityA,out projectile))
+            {
+                //A is projectile
+                projectile = CheckProjectileCollsion(ref state, projectile, triggerEvent.EntityB);
+                SystemAPI.SetComponent(triggerEvent.EntityA,projectile);
+            }
+            else if (SystemAPI.TryGetComponent(triggerEvent.EntityB, out projectile))
+            {
+                //B is projectile
+                projectile = CheckProjectileCollsion(ref state, projectile, triggerEvent.EntityA);
+                SystemAPI.SetComponent(triggerEvent.EntityB, projectile);
+            }
+        }
+    }
+
+    [BurstCompile]
+    private Projectile CheckProjectileCollsion(ref SystemState state, Projectile originalProjectile, Entity otherEntity)
+    {
+        Projectile resultProjectile = originalProjectile;
+        switch (originalProjectile.faction)
+        {
+            case Faction.Player:
+                if (SystemAPI.HasComponent<EnemyTag>(otherEntity))
+                {
+                    //Player Projectile hit an enemy
+                    Debug.Log("Enemy Hit");
+                    resultProjectile.onHit = true;
+                }
+                break;
+            case Faction.Enemy:
+                if (SystemAPI.HasComponent<PlayerTag>(otherEntity))
+                {
+                    //Enemy Projectile hit the player
+                    Debug.Log("Player Hit detected");
+                    resultProjectile.onHit = true;
+                }
+                break;
+        }
+        return resultProjectile;
+    }
+
+}

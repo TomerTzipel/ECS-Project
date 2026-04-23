@@ -23,8 +23,6 @@ partial struct ShooterSystem : ISystem
         {
             if (!shooter.ValueRO.onShoot) { continue; }
 
-            Debug.Log("Shoot");
-
             projectileEntity = state.EntityManager.Instantiate(shooter.ValueRO.projectileEntity);
 
             float3 projectileSpawnWorldPosition = localTransform.ValueRO.TransformPoint(shooter.ValueRO.spawnPosition);
