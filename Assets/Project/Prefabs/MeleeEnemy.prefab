@@ -48,6 +48,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8734291675603905617, guid: 68c15586b19b9824cba006186d4384cd, type: 3}
+      propertyPath: MoveSpeed
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 9003298153092230815, guid: 68c15586b19b9824cba006186d4384cd, type: 3}
       propertyPath: m_Name
       value: MeleeEnemy
