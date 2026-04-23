@@ -4,8 +4,6 @@ using Unity.Entities;
 using Unity.Physics;
 using UnityEngine;
 
-
-
 [UpdateAfter(typeof(FixedStepSimulationSystemGroup))]
 [UpdateBefore(typeof(ProjectileMovementSystem))]
 partial struct ProjectileTriggerDetectionSystem : ISystem
@@ -57,7 +55,6 @@ partial struct ProjectileTriggerDetectionSystem : ISystem
                 if (SystemAPI.HasComponent<PlayerTag>(otherEntity))
                 {
                     //Enemy Projectile hit the player
-                    Debug.Log("Player Hit detected");
                     resultProjectile.onHit = true;
                 }
                 break;

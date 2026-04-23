@@ -3,6 +3,7 @@ using Unity.Burst;
 using Unity.Entities;
 
 [UpdateAfter(typeof(EnemyAttackDetectionSystem))]
+[UpdateBefore(typeof(DeathDetectionSystem))]
 partial struct EnemyMeleeAttackSystem : ISystem
 {
     [BurstCompile]
@@ -17,7 +18,7 @@ partial struct EnemyMeleeAttackSystem : ISystem
     public void OnUpdate(ref SystemState state)
     {
         Entity playerEntity = SystemAPI.GetSingletonEntity<PlayerTag>();
-        //TODO: Cache health once made
+        RefRW<Health> playerHealth = SystemAPI.GetComponentRW<Health>(playerEntity);
 
         foreach (var (enemyAttackDetection, enemyMeleeAttack) in SystemAPI.Query<
             RefRO<EnemyAttackDetection>,
@@ -25,7 +26,8 @@ partial struct EnemyMeleeAttackSystem : ISystem
         >())
         {
             if(!enemyAttackDetection.ValueRO.onAttack) { continue; }
-            //TODO: lower player health by damage amount from enemyMeleeAttack
+            playerHealth.ValueRW.healthAmount -= enemyMeleeAttack.ValueRO.damage;
+            playerHealth.ValueRW.onHealthChanged = true;
         }
     }
 }

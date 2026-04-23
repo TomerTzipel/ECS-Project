@@ -18,6 +18,7 @@ partial struct EventsResetSystem : ISystem
         new EnemyAttackEventResetJob().ScheduleParallel();
         new ShooterEventResetJob().ScheduleParallel();
         new ProjectileEventResetJob().ScheduleParallel();
+        new HealthEventResetJob().ScheduleParallel();
     }
 
     #region Event Reset Jobs
@@ -43,12 +44,15 @@ partial struct EventsResetSystem : ISystem
     {
         public void Execute(ref Projectile projectile)
         {
-            if(projectile.onHit)
-            {
-                Debug.Log("Reset Hit");
-            }
-            
             projectile.onHit = false;
+        }
+    }
+    [BurstCompile]
+    public partial struct HealthEventResetJob : IJobEntity
+    {
+        public void Execute(ref Health health)
+        {
+            health.onHealthChanged = false;
         }
     }
     #endregion

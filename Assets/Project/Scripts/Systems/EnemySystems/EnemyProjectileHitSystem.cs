@@ -3,11 +3,13 @@ using Unity.Burst;
 using Unity.Entities;
 
 [UpdateAfter(typeof(ProjectileTriggerDetectionSystem))]
+[UpdateBefore(typeof(DeathDetectionSystem))]
 partial struct EnemyProjectileHitSystem : ISystem
 {
     [BurstCompile]
     public void OnCreate(ref SystemState state)
     {
+        state.RequireForUpdate<PlayerTag>();
         state.RequireForUpdate<EnemyProjectileTag>();
     }
 
@@ -17,7 +19,7 @@ partial struct EnemyProjectileHitSystem : ISystem
         EntityCommandBuffer ecb = SystemAPI.GetSingleton<EndSimulationEntityCommandBufferSystem.Singleton>().CreateCommandBuffer(state.WorldUnmanaged);
 
         Entity playerEntity = SystemAPI.GetSingletonEntity<PlayerTag>();
-        //TODO: Cache health once made
+        RefRW<Health> playerHealth = SystemAPI.GetComponentRW<Health>(playerEntity);
 
         foreach (var (projectile,entity) in SystemAPI.Query<
             RefRO<Projectile>
@@ -26,8 +28,8 @@ partial struct EnemyProjectileHitSystem : ISystem
         {
             if(!projectile.ValueRO.onHit) { continue; }
 
-            //Make player take damage
-            Debug.Log("Player took damage");
+            playerHealth.ValueRW.healthAmount -= projectile.ValueRO.damage;
+            playerHealth.ValueRW.onHealthChanged = true;
 
             ecb.DestroyEntity(entity);
         }
