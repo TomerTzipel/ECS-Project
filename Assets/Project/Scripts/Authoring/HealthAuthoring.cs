@@ -25,4 +25,5 @@ public struct Health : IComponentData
     public int healthAmount;
     public int maxHealthAmount;
     public bool onHealthChanged;
+    public bool isDead;
 }

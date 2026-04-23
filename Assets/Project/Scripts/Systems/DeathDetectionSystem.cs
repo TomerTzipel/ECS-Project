@@ -20,10 +20,11 @@ partial struct DeathDetectionSystem : ISystem
            SystemAPI.GetSingleton<EndSimulationEntityCommandBufferSystem.Singleton>()
            .CreateCommandBuffer(state.WorldUnmanaged);*/
 
-        foreach (var (health, entity) in SystemAPI.Query<RefRO<Health>>().WithEntityAccess())
+        foreach (var (health, entity) in SystemAPI.Query<RefRW<Health>>().WithEntityAccess())
         {
             if (health.ValueRO.healthAmount <= 0)
             {
+                health.ValueRW.isDead = true;
                 ecb.DestroyEntity(entity);
             }
         }

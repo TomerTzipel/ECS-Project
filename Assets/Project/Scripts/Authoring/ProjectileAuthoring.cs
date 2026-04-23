@@ -32,6 +32,8 @@ public struct Projectile : IComponentData
     public float duration;
     public float timer;
     public float3 direction;
+    public float3 startPosition;
+    public float3 hitPosition;
     public Faction faction;
     public bool onHit;
     public Entity entityHit;

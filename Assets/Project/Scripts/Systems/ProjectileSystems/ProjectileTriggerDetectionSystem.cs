@@ -1,7 +1,9 @@
 
 using Unity.Burst;
+using Unity.Collections;
 using Unity.Entities;
 using Unity.Physics;
+using Unity.Transforms;
 using UnityEngine;
 
 [UpdateAfter(typeof(FixedStepSimulationSystemGroup))]
@@ -17,7 +19,7 @@ partial struct ProjectileTriggerDetectionSystem : ISystem
     [BurstCompile]
     public void OnUpdate(ref SystemState state)
     {
-
+        EntityCommandBuffer ecb = new EntityCommandBuffer(Allocator.Temp);
         TriggerEvents triggerEvents = SystemAPI.GetSingleton<SimulationSingleton>().AsSimulation().TriggerEvents;
         foreach (var triggerEvent in triggerEvents)
         {
@@ -26,15 +28,17 @@ partial struct ProjectileTriggerDetectionSystem : ISystem
             {
                 //A is projectile
                 projectile = CheckProjectileCollsion(ref state, projectile, triggerEvent.EntityB);
-                SystemAPI.SetComponent(triggerEvent.EntityA,projectile);
+                ecb.SetComponent(triggerEvent.EntityA,projectile);
             }
             else if (SystemAPI.TryGetComponent(triggerEvent.EntityB, out projectile))
             {
                 //B is projectile
                 projectile = CheckProjectileCollsion(ref state, projectile, triggerEvent.EntityA);
-                SystemAPI.SetComponent(triggerEvent.EntityB, projectile);
+                ecb.SetComponent(triggerEvent.EntityB, projectile);
             }
         }
+
+        ecb.Playback(state.EntityManager);
     }
 
     [BurstCompile]
@@ -49,6 +53,7 @@ partial struct ProjectileTriggerDetectionSystem : ISystem
                     //Player Projectile hit an enemy
                     resultProjectile.onHit = true;
                     resultProjectile.entityHit = otherEntity;
+                    resultProjectile.hitPosition = SystemAPI.GetComponent<LocalTransform>(otherEntity).Position;
                 }
                 break;
             case Faction.Enemy:
@@ -57,6 +62,7 @@ partial struct ProjectileTriggerDetectionSystem : ISystem
                     //Enemy Projectile hit the player
                     resultProjectile.onHit = true;
                     resultProjectile.entityHit = otherEntity;
+                    resultProjectile.hitPosition = SystemAPI.GetComponent<LocalTransform>(otherEntity).Position;
                 }
                 break;
         }

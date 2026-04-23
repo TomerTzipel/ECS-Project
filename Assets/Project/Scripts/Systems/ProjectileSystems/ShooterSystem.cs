@@ -29,7 +29,7 @@ partial struct ShooterSystem : ISystem
             SystemAPI.SetComponent(projectileEntity, LocalTransform.FromPosition(projectileSpawnWorldPosition));
 
             RefRW<Projectile> projectile = SystemAPI.GetComponentRW<Projectile>(projectileEntity);
-          
+            projectile.ValueRW.startPosition = projectileSpawnWorldPosition;
             projectile.ValueRW.damage = shooter.ValueRO.damage;
             projectile.ValueRW.duration = shooter.ValueRO.projectileDuration;
 
