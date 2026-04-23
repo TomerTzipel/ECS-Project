@@ -20,7 +20,7 @@ class PlayerInputAuthoring : MonoBehaviour
 public struct PlayerInput : IComponentData
 {
     public float3 moveDirection;
-    public float3 attackDirection;
+    public float3 attackPosition;
     public bool onAttackInput;
 }
 

@@ -46,21 +46,19 @@ public class InputManager : MonoBehaviour
 
         if(entityQuery.IsEmpty) { return; }
         Entity playerEntity = entityQuery.GetSingletonEntity();
-
-        float3 attackDirection = float3.zero;
-
+       
+        float3 attackPosition = float3.zero;
         if (_isAttacking)
         {
             LocalTransform playerLocalTransform = _entityManager.GetComponentData<LocalTransform>(playerEntity);
             float3 mouseWorldPosition = GetMouseWorldPosition();
-            attackDirection = mouseWorldPosition - playerLocalTransform.Position;
-            attackDirection = math.normalize(attackDirection);
+            attackPosition = new float3 { x = mouseWorldPosition.x, y = playerLocalTransform.Position.y, z = mouseWorldPosition.z };
         }
-
+        
         PlayerInput playerInput = new PlayerInput
         {
             moveDirection = new float3(_moveDirection.x, 0f, _moveDirection.y),
-            attackDirection = attackDirection,
+            attackPosition = attackPosition,
             onAttackInput = _isAttacking
         };
      

@@ -47,7 +47,6 @@ partial struct ProjectileTriggerDetectionSystem : ISystem
                 if (SystemAPI.HasComponent<EnemyTag>(otherEntity))
                 {
                     //Player Projectile hit an enemy
-                    Debug.Log("Enemy Hit");
                     resultProjectile.onHit = true;
                 }
                 break;

@@ -6,7 +6,8 @@ class PlayerStatsAuthoring : MonoBehaviour
     public float MoveSpeed;
     public float TurnSpeed;
     public int Damage;
-    public float projectileDuration;
+    public float ProjectileDuration;
+    public float AttackCooldown;
 
     class Baker : Baker<PlayerStatsAuthoring>
     {
@@ -18,7 +19,8 @@ class PlayerStatsAuthoring : MonoBehaviour
                 moveSpeed = authoring.MoveSpeed,
                 turnSpeed = authoring.TurnSpeed,
                 damage = authoring.Damage,
-                projectileDuration = authoring.projectileDuration,
+                projectileDuration = authoring.ProjectileDuration,
+                attackCooldown = authoring.AttackCooldown,
             });
         }
     }
@@ -30,6 +32,8 @@ public struct PlayerStats : IComponentData
     public float turnSpeed;
     public int damage;
     public float projectileDuration;
+    public float attackCooldown;
+    public float attackTimer;
 }
 
 
