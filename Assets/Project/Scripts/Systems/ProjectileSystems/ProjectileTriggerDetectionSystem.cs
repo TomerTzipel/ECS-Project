@@ -53,7 +53,7 @@ partial struct ProjectileTriggerDetectionSystem : ISystem
                     //Player Projectile hit an enemy
                     resultProjectile.onHit = true;
                     resultProjectile.entityHit = otherEntity;
-                    resultProjectile.hitPosition = SystemAPI.GetComponent<LocalTransform>(otherEntity).Position;
+                    //resultProjectile.hitPosition = SystemAPI.GetComponent<LocalTransform>(otherEntity).Position;
                 }
                 break;
             case Faction.Enemy:
@@ -62,7 +62,7 @@ partial struct ProjectileTriggerDetectionSystem : ISystem
                     //Enemy Projectile hit the player
                     resultProjectile.onHit = true;
                     resultProjectile.entityHit = otherEntity;
-                    resultProjectile.hitPosition = SystemAPI.GetComponent<LocalTransform>(otherEntity).Position;
+                    //resultProjectile.hitPosition = SystemAPI.GetComponent<LocalTransform>(otherEntity).Position;
                 }
                 break;
         }

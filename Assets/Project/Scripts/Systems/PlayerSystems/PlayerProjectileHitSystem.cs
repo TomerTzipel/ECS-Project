@@ -24,15 +24,16 @@ partial struct PlayerProjectileHitSystem : ISystem
         {
             if (!projectile.ValueRO.onHit) { continue; }
 
-            /*Health hitEntitiyHealth = SystemAPI.GetComponent<Health>(projectile.ValueRO.entityHit);
+            Health hitEntitiyHealth = SystemAPI.GetComponent<Health>(projectile.ValueRO.entityHit);
              
-            if(!hitEntitiyHealth.isDead) { continue; }*/
+            if(!hitEntitiyHealth.isDead) { continue; }
 
             //Create split projectile
             Entity spawnedProjectileA = ecb.Instantiate(entityReferences.playerProjectilePrefab);
             Entity spawnedProjectileB = ecb.Instantiate(entityReferences.playerProjectilePrefab);
 
-            float3 hitPosition = projectile.ValueRO.hitPosition;
+            //float3 hitPosition = projectile.ValueRO.hitPosition;
+            float3 hitPosition = SystemAPI.GetComponent<LocalTransform>(projectile.ValueRO.entityHit).Position;
             ecb.SetComponent(spawnedProjectileA, LocalTransform.FromPosition(hitPosition));
             ecb.SetComponent(spawnedProjectileB, LocalTransform.FromPosition(hitPosition));
 
@@ -53,8 +54,10 @@ partial struct PlayerProjectileHitSystem : ISystem
             float3 directionA = math.cross(math.up(), forwardVector);
             float3 directionB = directionA * -1;
 
+            Debug.Log(directionA);
+            Debug.Log(directionB);
             projectileA.direction = directionA;
-            projectileA.direction = directionB;
+            projectileB.direction = directionB;
 
             ecb.SetComponent(spawnedProjectileA, projectileA);
             ecb.SetComponent(spawnedProjectileB, projectileB);

@@ -259,9 +259,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerStatsAuthoring
   MoveSpeed: 12
   TurnSpeed: 20
-  Damage: 10
+  Damage: 20
   ProjectileDuration: 4
-  AttackCooldown: 1
+  AttackCooldown: 0.5
 --- !u!114 &262383395
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -304,7 +304,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &451892465
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -322,8 +322,8 @@ MonoBehaviour:
   enemyGameObjectPrefabs:
   - {fileID: 1881055015238160250, guid: d32a458b9314ed94a90770e9e89b4068, type: 3}
   - {fileID: 1920619847601703673, guid: 656c7ec3466b129489b192eac1216988, type: 3}
-  spawnAmount: 30
-  spawnCooldown: 10
+  spawnAmount: 100
+  spawnCooldown: 3
 --- !u!4 &451892466
 Transform:
   m_ObjectHideFlags: 0
@@ -512,7 +512,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1881055015238160250, guid: d32a458b9314ed94a90770e9e89b4068, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2297371604045862575, guid: d32a458b9314ed94a90770e9e89b4068, type: 3}
       propertyPath: m_LocalPosition.x

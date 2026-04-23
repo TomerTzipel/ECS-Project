@@ -14,11 +14,11 @@ partial struct DeathDetectionSystem : ISystem
     [BurstCompile]
     public void OnUpdate(ref SystemState state)
     {
-        EntityCommandBuffer ecb = new EntityCommandBuffer(Allocator.Temp);
+        //EntityCommandBuffer ecb = new EntityCommandBuffer(Allocator.Temp);
 
-        /*EntityCommandBuffer entityCommandBuffer =
+        EntityCommandBuffer ecb =
            SystemAPI.GetSingleton<EndSimulationEntityCommandBufferSystem.Singleton>()
-           .CreateCommandBuffer(state.WorldUnmanaged);*/
+           .CreateCommandBuffer(state.WorldUnmanaged);
 
         foreach (var (health, entity) in SystemAPI.Query<RefRW<Health>>().WithEntityAccess())
         {
@@ -29,7 +29,7 @@ partial struct DeathDetectionSystem : ISystem
             }
         }
 
-        ecb.Playback(state.EntityManager);
+        //ecb.Playback(state.EntityManager);
     }
 
     [BurstCompile]
