@@ -7,8 +7,6 @@ using Unity.Transforms;
 [UpdateBefore(typeof(EnemyAttackDetectionSystem))]
 partial struct EnemyMovementSystem : ISystem
 {
-    public const float REACHED_TARGET_POSITION_DISTANCE_SQ = 2f;
-
     [BurstCompile]
     public void OnCreate(ref SystemState state)
     {
@@ -31,7 +29,7 @@ partial struct EnemyMovementSystem : ISystem
             float3 targetPosition = enemyMovement.targetPosition;
 
             float3 moveDirection = targetPosition - localTransform.Position;
-            if (math.lengthsq(moveDirection) <= REACHED_TARGET_POSITION_DISTANCE_SQ)
+            if (math.lengthsq(moveDirection) <= GameSettings.REACHED_TARGET_POSITION_DISTANCE_SQ)
             {
                 //Reached target position. Stop moving
                 physicsVelocity.Linear = float3.zero;
