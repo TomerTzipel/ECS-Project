@@ -41,6 +41,7 @@ partial struct PlayerProjectileHitSystem : ISystem
             {
                 damage = projectile.ValueRO.damage,
                 duration = projectile.ValueRO.duration,
+                timer = 0,
                 faction = projectile.ValueRO.faction,
                 speed = projectile.ValueRO.speed,
                 startPosition = hitPosition
@@ -54,8 +55,6 @@ partial struct PlayerProjectileHitSystem : ISystem
             float3 directionA = math.cross(math.up(), forwardVector);
             float3 directionB = directionA * -1;
 
-            Debug.Log(directionA);
-            Debug.Log(directionB);
             projectileA.direction = directionA;
             projectileB.direction = directionB;
 

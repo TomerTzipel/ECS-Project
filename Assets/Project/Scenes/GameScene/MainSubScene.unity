@@ -158,7 +158,7 @@ BoxCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
@@ -244,7 +244,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f8d668eade9d9c64e8f9121683982416, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HealthAuthoring
-  MaxHealthAmount: 100
+  MaxHealthAmount: 1000
 --- !u!114 &262383394
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -260,7 +260,7 @@ MonoBehaviour:
   MoveSpeed: 12
   TurnSpeed: 20
   Damage: 20
-  ProjectileDuration: 4
+  ProjectileDuration: 1
   AttackCooldown: 0.5
 --- !u!114 &262383395
 MonoBehaviour:
@@ -317,13 +317,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0fc703131ca8d774390fdad6c5e49904, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SpawnerAuthoring
-  spawnDistanceMin: 60
-  spawnDistanceMax: 100
+  spawnDistanceMin: 100
+  spawnDistanceMax: 200
   enemyGameObjectPrefabs:
   - {fileID: 1881055015238160250, guid: d32a458b9314ed94a90770e9e89b4068, type: 3}
   - {fileID: 1920619847601703673, guid: 656c7ec3466b129489b192eac1216988, type: 3}
-  spawnAmount: 100
-  spawnCooldown: 3
+  spawnAmount: 1500
+  spawnCooldown: 4
 --- !u!4 &451892466
 Transform:
   m_ObjectHideFlags: 0
