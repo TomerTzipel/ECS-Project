@@ -16,7 +16,9 @@ partial struct EnemyMovementSystem : ISystem
     [BurstCompile]
     public void OnUpdate(ref SystemState state)
     {
-        new EnemyMovementJob { DeltaTime = SystemAPI.Time.DeltaTime }.ScheduleParallel();
+        EnemyMovementJob job = new EnemyMovementJob { DeltaTime = SystemAPI.Time.DeltaTime };
+
+        state.Dependency = job.ScheduleParallel(state.Dependency);
     }
 
     [BurstCompile]

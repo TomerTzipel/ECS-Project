@@ -173,7 +173,7 @@ Transform:
   m_GameObject: {fileID: 262383385}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 2.99, y: 1, z: 18.16}
+  m_LocalPosition: {x: 0, y: 1, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 1
   m_Children:
@@ -317,13 +317,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0fc703131ca8d774390fdad6c5e49904, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SpawnerAuthoring
-  spawnDistanceMin: 100
+  spawnDistanceMin: 30
   spawnDistanceMax: 200
   enemyGameObjectPrefabs:
   - {fileID: 1881055015238160250, guid: d32a458b9314ed94a90770e9e89b4068, type: 3}
   - {fileID: 1920619847601703673, guid: 656c7ec3466b129489b192eac1216988, type: 3}
-  spawnAmount: 1500
-  spawnCooldown: 4
+  spawnAmount: 1000
+  spawnCooldown: 3
 --- !u!4 &451892466
 Transform:
   m_ObjectHideFlags: 0

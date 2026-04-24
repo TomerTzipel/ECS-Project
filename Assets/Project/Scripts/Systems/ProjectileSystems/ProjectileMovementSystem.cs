@@ -22,7 +22,10 @@ partial struct ProjectileMovementSystem : ISystem
         EntityCommandBuffer ecb = SystemAPI.GetSingleton<EndSimulationEntityCommandBufferSystem.Singleton>().CreateCommandBuffer(state.WorldUnmanaged);
         EntityCommandBuffer.ParallelWriter parallelWriter = ecb.AsParallelWriter();
 
-        new ProjectileMovementJob { ecbParallel = parallelWriter, DeltaTime = SystemAPI.Time.DeltaTime }.ScheduleParallel();
+        ProjectileMovementJob job = new ProjectileMovementJob { ecbParallel = parallelWriter, DeltaTime = SystemAPI.Time.DeltaTime };
+
+        state.Dependency = job.ScheduleParallel(state.Dependency);
+
         /*foreach (var (localTransform, physicsVelocity, projectile, entity) in SystemAPI.Query<
             RefRW<LocalTransform>,
             RefRW<PhysicsVelocity>,
