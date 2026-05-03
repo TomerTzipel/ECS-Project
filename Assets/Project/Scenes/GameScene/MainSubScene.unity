@@ -322,8 +322,8 @@ MonoBehaviour:
   enemyGameObjectPrefabs:
   - {fileID: 1881055015238160250, guid: d32a458b9314ed94a90770e9e89b4068, type: 3}
   - {fileID: 1920619847601703673, guid: 656c7ec3466b129489b192eac1216988, type: 3}
-  spawnAmount: 1000
-  spawnCooldown: 3
+  spawnAmount: 10000
+  spawnCooldown: 4
 --- !u!4 &451892466
 Transform:
   m_ObjectHideFlags: 0
