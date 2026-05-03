@@ -27,13 +27,13 @@ partial struct ProjectileTriggerDetectionSystem : ISystem
             if (SystemAPI.TryGetComponent(triggerEvent.EntityA,out projectile))
             {
                 //A is projectile
-                projectile = CheckProjectileCollsion(ref state, projectile, triggerEvent.EntityB);
+                projectile = CheckProjectileCollision(ref state, projectile, triggerEvent.EntityB);
                 ecb.SetComponent(triggerEvent.EntityA,projectile);
             }
             else if (SystemAPI.TryGetComponent(triggerEvent.EntityB, out projectile))
             {
                 //B is projectile
-                projectile = CheckProjectileCollsion(ref state, projectile, triggerEvent.EntityA);
+                projectile = CheckProjectileCollision(ref state, projectile, triggerEvent.EntityA);
                 ecb.SetComponent(triggerEvent.EntityB, projectile);
             }
         }
@@ -42,7 +42,7 @@ partial struct ProjectileTriggerDetectionSystem : ISystem
     }
 
     [BurstCompile]
-    private Projectile CheckProjectileCollsion(ref SystemState state, Projectile originalProjectile, Entity otherEntity)
+    private Projectile CheckProjectileCollision(ref SystemState state, Projectile originalProjectile, Entity otherEntity)
     {
         Projectile resultProjectile = originalProjectile;
         switch (originalProjectile.faction)

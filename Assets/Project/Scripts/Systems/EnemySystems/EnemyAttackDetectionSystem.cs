@@ -1,9 +1,10 @@
 
-using UnityEngine;
 using Unity.Burst;
 using Unity.Entities;
 using Unity.Mathematics;
+using Unity.Collections;
 using Unity.Transforms;
+using UnityEngine;
 
 partial struct EnemyAttackDetectionSystem : ISystem
 {
@@ -20,34 +21,44 @@ partial struct EnemyAttackDetectionSystem : ISystem
         Entity playerEntity = SystemAPI.GetSingletonEntity<PlayerTag>();
         LocalTransform playerLocalTransform = SystemAPI.GetComponent<LocalTransform>(playerEntity);
 
-        foreach (var (enemyAttack, enemyMovement, localTransform) in SystemAPI.Query<
-            RefRW<EnemyAttackDetection>,
-            RefRW<EnemyMovement>,
-            RefRO<LocalTransform>
-        >())
+        EnemyAttackDetectionJob job = new EnemyAttackDetectionJob { 
+            DeltaTime = SystemAPI.Time.DeltaTime,
+            PlayerPosition = playerLocalTransform.Position 
+        };
+
+        job.ScheduleParallel();
+    }
+
+    [BurstCompile]
+    public partial struct EnemyAttackDetectionJob : IJobEntity
+    {
+        [ReadOnly]
+        public float DeltaTime;
+        [ReadOnly]
+        public float3 PlayerPosition;
+
+        public void Execute(ref EnemyAttackDetection enemyAttackDetection, ref EnemyMovement enemyMovement, in LocalTransform localTransform)
         {
+            enemyAttackDetection.timer -= DeltaTime;
 
-            enemyAttack.ValueRW.timer -= SystemAPI.Time.DeltaTime;
-
-            float3 playerDirection = playerLocalTransform.Position - localTransform.ValueRO.Position;
-            if (math.lengthsq(playerDirection) <= enemyAttack.ValueRO.range)
+            float3 playerDirection = PlayerPosition - localTransform.Position;
+            if (math.lengthsq(playerDirection) <= enemyAttackDetection.range)
             {
                 //Player in range to attack
-                enemyMovement.ValueRW.targetPosition = localTransform.ValueRO.Position;
+                enemyMovement.targetPosition = localTransform.Position;
 
-                if (enemyAttack.ValueRO.timer > 0)
+                if (enemyAttackDetection.timer > 0)
                 {
                     //Attack on cooldown, can't attack
-                    
-                    continue;
+                    return;
                 }
-                enemyAttack.ValueRW.timer = enemyAttack.ValueRO.cooldown;
-                enemyAttack.ValueRW.onAttack = true;
+                enemyAttackDetection.timer = enemyAttackDetection.cooldown;
+                enemyAttackDetection.onAttack = true;
             }
             else
             {
                 //Player isn't in range, move closer
-                enemyMovement.ValueRW.targetPosition = playerLocalTransform.Position;
+                enemyMovement.targetPosition = PlayerPosition;
             }
         }
     }

@@ -10,7 +10,7 @@ using UnityEngine;
 partial struct PlayerProjectileHitSystem : ISystem
 {
 
-    [ReadOnly] private ComponentLookup<LocalTransform> entityLocalTranform;
+    [ReadOnly] private ComponentLookup<LocalTransform> entityLocalTransform;
     [ReadOnly] private ComponentLookup<Health> entityHealth;
 
     [BurstCompile]
@@ -19,7 +19,7 @@ partial struct PlayerProjectileHitSystem : ISystem
         state.RequireForUpdate<Projectile>();
         state.RequireForUpdate<EntityReferences>();
 
-        entityLocalTranform = state.GetComponentLookup<LocalTransform>(true);
+        entityLocalTransform = state.GetComponentLookup<LocalTransform>(true);
         entityHealth = state.GetComponentLookup<Health>(true);
     }
 
@@ -27,7 +27,7 @@ partial struct PlayerProjectileHitSystem : ISystem
     public void OnUpdate(ref SystemState state)
     {
 
-        entityLocalTranform.Update(ref state);
+        entityLocalTransform.Update(ref state);
         entityHealth.Update(ref state);
         EntityReferences entityReferences = SystemAPI.GetSingleton<EntityReferences>();
         EntityCommandBuffer ecb = SystemAPI.GetSingleton<EndSimulationEntityCommandBufferSystem.Singleton>().CreateCommandBuffer(state.WorldUnmanaged);
@@ -37,7 +37,7 @@ partial struct PlayerProjectileHitSystem : ISystem
         {
             ecbParallel = parallelWriter,
             DeltaTime = SystemAPI.Time.DeltaTime,
-            entityLocalTranform = entityLocalTranform,
+            entityLocalTransform = entityLocalTransform,
             entityHealth = entityHealth,
             entityReferences = entityReferences
         };
@@ -49,9 +49,9 @@ partial struct PlayerProjectileHitSystem : ISystem
         {
             if (!projectile.ValueRO.onHit) { continue; }
 
-            Health hitEntitiyHealth = SystemAPI.GetComponent<Health>(projectile.ValueRO.entityHit);
+            Health hitEntityHealth = SystemAPI.GetComponent<Health>(projectile.ValueRO.entityHit);
              
-            if(!hitEntitiyHealth.isDead) { continue; }
+            if(!hitEntityHealth.isDead) { continue; }
 
             //Create split projectile
             Entity spawnedProjectileA = ecb.Instantiate(entityReferences.playerProjectilePrefab);
@@ -94,7 +94,7 @@ partial struct PlayerProjectileHitSystem : ISystem
     {
         public float DeltaTime;
 
-        [ReadOnly] public ComponentLookup<LocalTransform> entityLocalTranform;
+        [ReadOnly] public ComponentLookup<LocalTransform> entityLocalTransform;
         [ReadOnly] public ComponentLookup<Health> entityHealth;
         [ReadOnly] public EntityReferences entityReferences;
         internal EntityCommandBuffer.ParallelWriter ecbParallel;
@@ -103,16 +103,16 @@ partial struct PlayerProjectileHitSystem : ISystem
         {
             if (!projectile.onHit) { return; }
 
-            Health hitEntitiyHealth = entityHealth[projectile.entityHit];
+            Health hitEntityHealth = entityHealth[projectile.entityHit];
 
-            if (!hitEntitiyHealth.isDead) { return; }
+            if (!hitEntityHealth.isDead) { return; }
             
             //Create split projectile
             Entity spawnedProjectileA = ecbParallel.Instantiate(sortKey,entityReferences.playerProjectilePrefab);
             Entity spawnedProjectileB = ecbParallel.Instantiate(sortKey,entityReferences.playerProjectilePrefab);
 
             //float3 hitPosition = projectile.ValueRO.hitPosition;
-            float3 hitPosition = entityLocalTranform[projectile.entityHit].Position;
+            float3 hitPosition = entityLocalTransform[projectile.entityHit].Position;
             ecbParallel.SetComponent(sortKey, spawnedProjectileA, LocalTransform.FromPosition(hitPosition));
             ecbParallel.SetComponent(sortKey, spawnedProjectileB, LocalTransform.FromPosition(hitPosition));
 

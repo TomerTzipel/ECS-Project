@@ -1,4 +1,4 @@
-using System;
+
 using Unity.Burst;
 using Unity.Entities;
 using Unity.Mathematics;
@@ -30,9 +30,11 @@ partial struct SpawnerSystem : ISystem
 
         spawner.ValueRW.timer = spawner.ValueRO.spawnCooldown;
 
+
+
         //Spawn Logic
 
-        Unity.Mathematics.Random random = new ((uint)SystemAPI.Time.ElapsedTime + 1);
+        /*Unity.Mathematics.Random random = new ((uint)SystemAPI.Time.ElapsedTime + 1);
         Entity entityToSpawn,spawnedEntity;
         int randomIndex;
         float3 randomDirection, spawnPosition;
@@ -52,14 +54,42 @@ partial struct SpawnerSystem : ISystem
             spawnPosition = playerLocalTransform.Position + randomDirection * random.NextFloat(spawner.ValueRO.spawnDistanceMin, spawner.ValueRO.spawnDistanceMax);
 
             SystemAPI.SetComponent(spawnedEntity, LocalTransform.FromPosition(spawnPosition));
-        }
-
-
+        }*/
     }
 
     [BurstCompile]
-    public void OnDestroy(ref SystemState state)
+    public partial struct SpawnerJob : IJobEntity
     {
-        
+        public float ElapsedTime;
+        public float3 PlayerPosition;
+        DynamicBuffer<SpawnPrefab> SpawnPrefabs;
+        internal EntityCommandBuffer.ParallelWriter ecbParallel;
+
+        public void Execute(Entity entity, [ChunkIndexInQuery] int sortKey, ref Spawner spawner)
+        {
+            if (spawner.timer > 0)
+            {
+                //spawn cooldown hasn't finished
+                return;
+            }
+
+            spawner.timer = spawner.spawnCooldown;
+
+            Unity.Mathematics.Random random = new((uint)ElapsedTime + 1);
+            //Random Enemy
+            int randomIndex = random.NextInt(0, SpawnPrefabs.Length);
+            Entity entityToSpawn = SpawnPrefabs[randomIndex].prefab;
+
+            Entity spawnedEntity = ecbParallel.Instantiate(sortKey,entityToSpawn);
+
+            //Random Position
+            float3 randomDirection = new float3(random.NextFloat(-1f, 1f), 0, random.NextFloat(-1f, 1f));
+            randomDirection = math.normalize(randomDirection);
+            float3 spawnPosition = PlayerPosition + randomDirection * random.NextFloat(spawner.spawnDistanceMin, spawner.spawnDistanceMax);
+
+            ecbParallel.SetComponent(sortKey,spawnedEntity, LocalTransform.FromPosition(spawnPosition));
+        }
     }
+
+
 }
